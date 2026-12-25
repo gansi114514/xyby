@@ -46,35 +46,16 @@ public class DirtBallEntity extends ThrowableItemProjectile {
         double py = loc.y;
         double pz = loc.z;
 
-        // 如果砸中的是方块，沿命中面法线往外推 0.15 格，避免嵌入方块内部
+        // 砸中方块时沿命中面往外推 0.15 格，防止嵌入方块内部
         if (result instanceof BlockHitResult blockHit) {
             Direction dir = blockHit.getDirection();
             px += dir.getStepX() * 0.15D;
             py += dir.getStepY() * 0.15D;
             pz += dir.getStepZ() * 0.15D;
-        } else {
-            py += 0.1D;
         }
 
-        ParticleOptions particle = this.getParticle();
-        for (int i = 0; i < 8; ++i) {
-            double dx = this.random.nextDouble() * 2.0D - 1.0D; // -1.0 ~ 1.0
-            double dy = this.random.nextDouble();               //  0.0 ~ 1.0
-            double dz = this.random.nextDouble() * 2.0D - 1.0D; // -1.0 ~ 1.0
-            double len = Math.sqrt(dx * dx + dy * dy + dz * dz);
-            if (len < 1.0E-4D) {
-                dy = 1.0D;
-                len = 1.0D;
-            }
-            // 对应基岩版 Math.random(1, 4) 格/秒 → 除以 20 转为格/tick
-            double speed = (1.0D + this.random.nextDouble() * 3.0D) / 20.0D;
-            // count 传 0 时，后面的 dx/dy/dz 会直接作为精准速度向量
-            serverLevel.sendParticles(particle, px, py, pz, 0,
-                    dx / len * speed,
-                    dy / len * speed,
-                    dz / len * speed,
-                    1.0D);
-        }
+        // 标准 8 颗物品碎屑粒子：在命中点直接爆开
+        serverLevel.sendParticles(this.getParticle(), px, py, pz, 8, 0.05D, 0.05D, 0.05D, 0.12D);
     }
 
     @Override
