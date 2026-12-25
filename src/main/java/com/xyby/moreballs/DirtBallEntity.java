@@ -63,10 +63,11 @@ public class DirtBallEntity extends ThrowableItemProjectile {
         if (!this.level().isClientSide) {
             this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
                     SoundEvents.GRAVEL_BREAK, SoundSource.NEUTRAL,
-                    0.6F, 0.8F + this.level().getRandom().nextFloat() * 0.4F);
+                    1.0F, 0.8F);
             this.level().broadcastEntityEvent(this, (byte) 3);
             this.discard();
         }
     }
 }
+
 
