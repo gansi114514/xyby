@@ -3,6 +3,8 @@ package com.xyby.moreballs;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -59,8 +61,12 @@ public class DirtBallEntity extends ThrowableItemProjectile {
     protected void onHit(HitResult result) {
         super.onHit(result);
         if (!this.level().isClientSide) {
+            this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
+                    SoundEvents.GRAVEL_BREAK, SoundSource.NEUTRAL,
+                    0.6F, 0.8F + this.level().getRandom().nextFloat() * 0.4F);
             this.level().broadcastEntityEvent(this, (byte) 3);
             this.discard();
         }
     }
 }
+
