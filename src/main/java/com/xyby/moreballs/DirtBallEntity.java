@@ -41,20 +41,24 @@ public class DirtBallEntity extends ThrowableItemProjectile {
     }
 
     private void spawnHitParticles(ServerLevel serverLevel, HitResult result) {
-        Vec3 loc = result.getLocation();
-        double px = loc.x;
-        double py = loc.y;
-        double pz = loc.z;
+        double px;
+        double py;
+        double pz;
 
-        // 砸中方块时沿命中面往外推 0.15 格，防止嵌入方块内部
         if (result instanceof BlockHitResult blockHit) {
+            // 砸方块：用命中点沿法线往外推 0.15 格，避免嵌进方块
+            Vec3 loc = blockHit.getLocation();
             Direction dir = blockHit.getDirection();
-            px += dir.getStepX() * 0.15D;
-            py += dir.getStepY() * 0.15D;
-            pz += dir.getStepZ() * 0.15D;
+            px = loc.x + dir.getStepX() * 0.15D;
+            py = loc.y + dir.getStepY() * 0.15D;
+            pz = loc.z + dir.getStepZ() * 0.15D;
+        } else {
+            // 砸生物：EntityHitResult.getLocation() 是脚底坐标，必须用球自身的位置
+            px = this.getX();
+            py = this.getY();
+            pz = this.getZ();
         }
 
-        // 标准 8 颗物品碎屑粒子：在命中点直接爆开
         serverLevel.sendParticles(this.getParticle(), px, py, pz, 8, 0.05D, 0.05D, 0.05D, 0.12D);
     }
 
@@ -78,3 +82,4 @@ public class DirtBallEntity extends ThrowableItemProjectile {
         }
     }
 }
+
