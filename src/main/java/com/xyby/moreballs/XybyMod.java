@@ -26,7 +26,7 @@ public class XybyMod {
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
     public static final RegistryObject<Item> DIRT_BALL = ITEMS.register("dirt_ball",
-            () -> new DirtBallItem(new Item.Properties().stacksTo(16)));
+            () -> new DirtBallItem(new Item.Properties().stacksTo(64)));
 
     public static final RegistryObject<EntityType<DirtBallEntity>> DIRT_BALL_ENTITY =
             ENTITY_TYPES.register("dirt_ball", () ->
