@@ -33,7 +33,7 @@ public class DirtBallEntity extends ThrowableItemProjectile {
     }
 
     private ParticleOptions getParticle() {
-        // 使用泥土球本身的贴图作为碎屑粒子
+        // 使用泥土球本身的贴图作为 4×4 随机碎屑粒子
         return new ItemParticleOption(ParticleTypes.ITEM, this.getItem());
     }
 
@@ -42,9 +42,21 @@ public class DirtBallEntity extends ThrowableItemProjectile {
         if (id == 3) {
             ParticleOptions particle = this.getParticle();
             for (int i = 0; i < 8; ++i) {
+                double dx = this.random.nextDouble() * 2.0D - 1.0D; // -1.0 ~ 1.0
+                double dy = this.random.nextDouble();               //  0.0 ~ 1.0
+                double dz = this.random.nextDouble() * 2.0D - 1.0D; // -1.0 ~ 1.0
+                double len = Math.sqrt(dx * dx + dy * dy + dz * dz);
+                if (len < 1.0E-4D) {
+                    dy = 1.0D;
+                    len = 1.0D;
+                }
+                // 对应基岩版 Math.random(1, 4) 格/秒 → 除以 20 转为格/tick
+                double speed = (1.0D + this.random.nextDouble() * 3.0D) / 20.0D;
                 this.level().addParticle(particle,
                         this.getX(), this.getY(), this.getZ(),
-                        0.0D, 0.0D, 0.0D);
+                        dx / len * speed,
+                        dy / len * speed,
+                        dz / len * speed);
             }
         }
     }
@@ -69,5 +81,6 @@ public class DirtBallEntity extends ThrowableItemProjectile {
         }
     }
 }
+
 
 
