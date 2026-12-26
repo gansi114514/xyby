@@ -25,7 +25,7 @@ public class DiamondBallItem extends Item {
         if (!level.isClientSide) {
             DiamondBallEntity entity = new DiamondBallEntity(level, player);
             entity.setItem(itemstack);
-            entity.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 1.5F, 1.0F);
+            entity.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 1.6F, 1.0F);
             level.addFreshEntity(entity);
         }
 
