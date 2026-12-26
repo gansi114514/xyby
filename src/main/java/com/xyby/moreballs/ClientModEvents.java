@@ -11,5 +11,6 @@ public class ClientModEvents {
     @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(XybyMod.DIRT_BALL_ENTITY.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(XybyMod.DIAMOND_BALL_ENTITY.get(), ThrownItemRenderer::new);
     }
 }
