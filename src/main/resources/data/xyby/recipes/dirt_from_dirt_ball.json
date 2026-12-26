@@ -1,17 +1,17 @@
 {
-    "类型": "Minecraft:crafting_shaped",
-    "category": ​"building",
-    "图案": [
+    "type": "minecraft:crafting_shaped",
+    "category": "building",
+    "pattern": [
         "##",
         "##"
     ],
-    "键": {
+    "key": {
         "#": {
-            "项目": "xyby:dirt_ball"
+            "item": "xyby:dirt_ball"
         }
     },
-    "结果": {
-        "项目": "Minecraft：泥土",
-        "计数": 1
+    "result": {
+        "item": "minecraft:dirt",
+        "count": 1
     }
 }
